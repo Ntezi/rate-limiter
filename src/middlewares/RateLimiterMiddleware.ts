@@ -2,6 +2,7 @@ import { Request, Response, NextFunction } from 'express';
 import RateLimiterService from "../services/RateLimiterService";
 import {StatusCodes} from "http-status-codes";
 import CustomResponse from "../utils/CustomResponse";
+import Logger from "../utils/Logger";
 
 class RateLimiterMiddleware {
     private slidingWindowRateLimit: number;
@@ -38,6 +39,7 @@ class RateLimiterMiddleware {
         res.setHeader('X-RateLimit-Reset', resetTime);
 
         if (throttleStatus === StatusCodes.TOO_MANY_REQUESTS) {
+            Logger.error("Too Many Requests")
             CustomResponse.returnErrorResponse(res, StatusCodes.TOO_MANY_REQUESTS, "Too Many Requests");
         } else {
             next();
